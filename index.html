@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulir Data Siswa</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header glass-panel">
+            <h1>Perekaman Data Siswa</h1>
+            <p>Isi formulir di bawah ini dengan lengkap. Data akan disimpan secara lokal dan dapat diekspor ke Excel.</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Formulir Input -->
+            <section class="form-section glass-panel">
+                <h2>Formulir Input Data</h2>
+                <form id="studentForm">
+                    <div class="form-grid">
+                        <!-- Group 1: Identitas Pribadi -->
+                        <div class="form-group">
+                            <label for="nis">NIS</label>
+                            <input type="text" id="nis" name="nis" placeholder="Nomor Induk Siswa" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="nisn">NISN</label>
+                            <input type="text" id="nisn" name="nisn" placeholder="Nomor Induk Siswa Nasional" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="nkk">NKK</label>
+                            <input type="text" id="nkk" name="nkk" placeholder="Nomor Kartu Keluarga" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="nik">NIK</label>
+                            <input type="text" id="nik" name="nik" placeholder="Nomor Induk Kependudukan" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="nama">NAMA LENGKAP</label>
+                            <input type="text" id="nama" name="nama" placeholder="Nama Lengkap Siswa" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="jenis_kelamin">JENIS KELAMIN</label>
+                            <select id="jenis_kelamin" name="jenis_kelamin" required>
+                                <option value="" disabled selected>Pilih Jenis Kelamin</option>
+                                <option value="Laki-laki">Laki-laki</option>
+                                <option value="Perempuan">Perempuan</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="tempat_lahir">TEMPAT LAHIR</label>
+                            <input type="text" id="tempat_lahir" name="tempat_lahir" placeholder="Tempat Lahir" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="tanggal_lahir">TANGGAL LAHIR</label>
+                            <input type="date" id="tanggal_lahir" name="tanggal_lahir" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="no_hp">NO HP SISWA</label>
+                            <input type="tel" id="no_hp" name="no_hp" placeholder="Contoh: 08123456789">
+                        </div>
+                        <div class="form-group">
+                            <label for="agama">AGAMA</label>
+                            <select id="agama" name="agama" required>
+                                <option value="" disabled selected>Pilih Agama</option>
+                                <option value="Islam">Islam</option>
+                                <option value="Kristen">Kristen Protestan</option>
+                                <option value="Katolik">Katolik</option>
+                                <option value="Hindu">Hindu</option>
+                                <option value="Buddha">Buddha</option>
+                                <option value="Konghucu">Konghucu</option>
+                                <option value="Lainnya">Lainnya</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="anak_ke">ANAK KE</label>
+                            <input type="number" id="anak_ke" name="anak_ke" min="1" placeholder="Misal: 1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="dari_bersaudara">DARI BERSAUDARA</label>
+                            <input type="number" id="dari_bersaudara" name="dari_bersaudara" min="1" placeholder="Misal: 3" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="berat_badan">BERAT BADAN (Kg)</label>
+                            <input type="number" id="berat_badan" name="berat_badan" step="0.1" placeholder="Misal: 50.5">
+                        </div>
+                        <div class="form-group">
+                            <label for="tinggi_badan">TINGGI BADAN (cm)</label>
+                            <input type="number" id="tinggi_badan" name="tinggi_badan" step="0.1" placeholder="Misal: 160">
+                        </div>
+                        <div class="form-group">
+                            <label for="jarak_rumah">JARAK RUMAH KE SEKOLAH (km)</label>
+                            <input type="number" id="jarak_rumah" name="jarak_rumah" step="0.1" placeholder="Misal: 2.5">
+                        </div>
+                        <div class="form-group">
+                            <label for="cita_cita">CITA-CITA</label>
+                            <input type="text" id="cita_cita" name="cita_cita" placeholder="Cita-cita Siswa">
+                        </div>
+                        <div class="form-group">
+                            <label for="no_kip">NO KIP</label>
+                            <input type="text" id="no_kip" name="no_kip" placeholder="Kartu Indonesia Pintar (Bila Ada)">
+                        </div>
+                        <div class="form-group">
+                            <label for="no_pkh">NO PKH</label>
+                            <input type="text" id="no_pkh" name="no_pkh" placeholder="Program Keluarga Harapan (Bila Ada)">
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                            Tambahkan Data
+                        </button>
+                        <button type="reset" class="btn btn-secondary">Reset Form</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Tabel Data -->
+            <section class="table-section glass-panel">
+                <div class="table-header">
+                    <h2>Data Tersimpan</h2>
+                    <button id="exportBtn" class="btn btn-success" disabled>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+                        Export ke Excel
+                    </button>
+                </div>
+                
+                <div class="table-responsive">
+                    <table id="dataTable">
+                        <thead>
+                            <tr>
+                                <th>NO</th>
+                                <th>NIS</th>
+                                <th>NISN</th>
+                                <th>NKK</th>
+                                <th>NIK</th>
+                                <th>NAMA</th>
+                                <th>JENIS KELAMIN</th>
+                                <th>TEMPAT LAHIR</th>
+                                <th>TANGGAL LAHIR</th>
+                                <th>NO HP SISWA</th>
+                                <th>AGAMA</th>
+                                <th>ANAK KE</th>
+                                <th>DARI BERSAUDARA</th>
+                                <th>BERAT BADAN</th>
+                                <th>TINGGI BADAN</th>
+                                <th>JARAK RUMAH KE SEKOLAH</th>
+                                <th>CITA-CITA</th>
+                                <th>No KIP</th>
+                                <th>NO PKH</th>
+                                <th>AKSI</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <tr id="emptyRow">
+                                <td colspan="20" class="empty-state">Belum ada data siswa yang ditambahkan.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- SheetJS CDN untuk Export Excel -->
+    <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
